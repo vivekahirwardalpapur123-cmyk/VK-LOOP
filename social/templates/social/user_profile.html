@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VK LOOP - User Profile</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f2f5;
+            padding: 20px;
+        }
+
+        .profile {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .post {
+            background: #f0f2f5;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #1877f2;
+            color: white;
+            border: none;
+            border-radius: 7px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="profile">
+
+    <h1>VK LOOP</h1>
+    <h2>{{ target_user.username }}</h2>
+
+    {% if profile.profile_image %}
+        <img class="photo"
+        src="{{ profile.profile_image.url }}"
+        alt="Profile Photo">
+    {% else %}
+        <div>VK</div>
+    {% endif %}
+
+    <p>{{ profile.bio }}</p>
+
+    <h3>
+        Followers: {{ follower_count }}
+        | Following: {{ following_count }}
+    </h3>
+
+    <form method="POST"
+    action="{% url 'follow_user' target_user.id %}">
+        {% csrf_token %}
+
+        {% if is_following %}
+            <button type="submit">Following</button>
+        {% else %}
+            <button type="submit">+ Follow</button>
+        {% endif %}
+    </form>
+
+    <hr>
+
+    <h2>{{ target_user.username }}'s Posts</h2>
+
+    {% for post in posts %}
+
+        <div class="post" id="post-{{ post.id }}">
+
+            <p>{{ post.content }}</p>
+            <small>{{ post.created_at }}</small>
+
+            <p>❤️ {{ post.likes }} Likes</p>
+
+            <h4>Comments</h4>
+
+            {% for comment in post.comments.all %}
+                <p>💬 {{ comment.content }}</p>
+            {% empty %}
+                <p>No comments yet.</p>
+            {% endfor %}
+
+        </div>
+
+    {% empty %}
+        <p>No posts yet.</p>
+    {% endfor %}
+
+    <br>
+
+    <a href="{% url 'home' %}">Back to Home</a>
+
+</div>
+
+</body>
+</html>

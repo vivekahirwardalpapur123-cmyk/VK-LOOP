@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VK LOOP - Saved Reels</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f2f5;
+            padding: 15px;
+        }
+
+        .card {
+            background: white;
+            max-width: 500px;
+            margin: 15px auto;
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        video {
+            width: 100%;
+            max-height: 550px;
+            background: black;
+            border-radius: 12px;
+        }
+
+        button {
+            background: #1877f2;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 7px;
+        }
+
+        a {
+            text-decoration: none;
+            color: #1877f2;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🔖 VK LOOP</h1>
+<h2>My Saved Reels</h2>
+
+<a href="{% url 'home' %}">← Back to Home</a>
+
+{% for reel in reels %}
+
+<div class="card">
+
+    <h3>@{{ reel.user.username }}</h3>
+
+    <video controls playsinline>
+        <source src="{{ reel.video.url }}">
+    </video>
+
+    <p>{{ reel.caption }}</p>
+
+    <small>{{ reel.created_at }}</small>
+
+    <br><br>
+
+    <form method="POST"
+          action="{% url 'save_reel' reel.id %}">
+
+        {% csrf_token %}
+
+        <button type="submit">
+            🔖 Remove from Saved
+        </button>
+
+    </form>
+
+</div>
+
+{% empty %}
+
+<div class="card">
+    <h3>No Saved Reels Yet!</h3>
+    <p>Go to Reels and save your favourite videos.</p>
+</div>
+
+{% endfor %}
+
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VK LOOP - My Profile</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            background: #f0f2f5;
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        .profile {
+            background: white;
+            max-width: 600px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        input, textarea {
+            width: 90%;
+            padding: 10px;
+            margin: 8px;
+        }
+
+        button {
+            background: #1877f2;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .post {
+            background: #f0f2f5;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 10px;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="profile">
+
+    <h1>VK LOOP</h1>
+    <h2>My Profile</h2>
+
+    {% if profile.profile_image %}
+        <img class="photo"
+        src="{{ profile.profile_image.url }}"
+        alt="My Profile Photo">
+    {% else %}
+        <div>VK</div>
+    {% endif %}
+
+    <h2>{{ request.user.username }}</h2>
+
+    <p>{{ profile.bio }}</p>
+
+    <h3>
+        Followers: {{ follower_count }}
+        | Following: {{ following_count }}
+    </h3>
+
+    <hr>
+
+    <h3>Edit Profile</h3>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <h4>Upload Profile Photo</h4>
+
+        <input type="file"
+        name="profile_image"
+        accept="image/*">
+
+        <h4>My Bio</h4>
+
+        <textarea name="bio"
+        placeholder="Write your bio">{{ profile.bio }}</textarea>
+
+        <br>
+
+        <button type="submit">Save Profile</button>
+    </form>
+
+    <hr>
+
+    <h2>My Posts</h2>
+
+    {% for post in posts %}
+
+        <div class="post" id="post-{{ post.id }}">
+
+            <p>{{ post.content }}</p>
+            <small>{{ post.created_at }}</small>
+
+            <p>❤️ {{ post.likes }} Likes</p>
+
+            <h4>Comments</h4>
+
+            {% for comment in post.comments.all %}
+                <p>💬 {{ comment.content }}</p>
+            {% empty %}
+                <p>No comments yet.</p>
+            {% endfor %}
+
+            <button type="button"
+            onclick="sharePost({{ post.id }})">
+                ↗️ Share Post
+            </button>
+
+        </div>
+
+    {% empty %}
+        <p>You have not posted anything yet.</p>
+    {% endfor %}
+
+    <br>
+
+    <a href="{% url 'home' %}">Go to Home</a>
+
+</div>
+
+<script>
+async function sharePost(postId) {
+    const url = window.location.origin +
+                "{% url 'home' %}" +
+                "#post-" + postId;
+
+    try {
+        if (navigator.share) {
+            await navigator.share({
+                title: "VK LOOP",
+                text: "Check out my post!",
+                url: url
+            });
+        } else {
+            await navigator.clipboard.writeText(url);
+            alert("Post link copied!");
+        }
+    } catch (error) {
+        if (error.name !== "AbortError") {
+            alert("Could not share the post.");
+        }
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,8 +1,60 @@
 from django.contrib import admin
-from .models import Post, Comment, Profile, Story, Reel
+from .models import (
+    Post,
+    Comment,
+    Profile,
+    Story,
+    Reel,
+    ReelComment,
+    CommentReply,
+    Conversation,
+    Message,
+    Notification,
+    Community,
+    CommunityMembership,
+    CommunityPost,
+    DailyChallenge,
+    ChallengeParticipation,
+    ReelCollaboration,
+    VoicePost,
+    MusicTrack,
+    ContentDraft,
+    CreatorProfile,
+    MemoryBoxItem,
+    PrivacySettings,
+    UserInterest,
+    MoodPreference,
+    TranslationCache,
+    MobileOTP,
+    BlockedUser,
+)
 
-admin.site.register(Post)
-admin.site.register(Comment)
-admin.site.register(Profile)
-admin.site.register(Story)
-admin.site.register(Reel)
+admin.site.register([
+    Post,
+    Comment,
+    Profile,
+    Story,
+    Reel,
+    ReelComment,
+    CommentReply,
+    Conversation,
+    Message,
+    Notification,
+    Community,
+    CommunityMembership,
+    CommunityPost,
+    DailyChallenge,
+    ChallengeParticipation,
+    ReelCollaboration,
+    VoicePost,
+    MusicTrack,
+    ContentDraft,
+    CreatorProfile,
+    MemoryBoxItem,
+    PrivacySettings,
+    UserInterest,
+    MoodPreference,
+    TranslationCache,
+    MobileOTP,
+    BlockedUser,
+])

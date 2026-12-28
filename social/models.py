@@ -20,7 +20,7 @@ class Post(models.Model):
         blank=True
     )
 
-    def _str_(self):
+    def __str__(self):
         return self.content
 
 
@@ -33,7 +33,7 @@ class Comment(models.Model):
     content = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
 
-    def _str_(self):
+    def __str__(self):
         return self.content
 
 
@@ -54,7 +54,7 @@ class Profile(models.Model):
         blank=True
     )
 
-    def _str_(self):
+    def __str__(self):
         return self.user.username
 
 
@@ -78,23 +78,45 @@ class Story(models.Model):
         default=story_expiry
     )
 
-    def _str_(self):
+    def __str__(self):
         return self.user.username + " Story"
 
 
 class Reel(models.Model):
+
+    MOOD_CHOICES = [
+        ("sad", "😢 Sad"),
+        ("attitude", "😎 Attitude"),
+        ("music", "🎵 Music"),
+        ("happy", "😊 Happy"),
+        ("funny", "😂 Funny"),
+        ("love", "❤️ Love"),
+        ("trending", "🔥 Trending"),
+        ("dance", "💃 Dance"),
+    ]
+
     user = models.ForeignKey(
         User,
         on_delete=models.CASCADE
     )
+
     video = models.FileField(
         upload_to="reels/"
     )
+
     caption = models.TextField(blank=True)
+
+    mood = models.CharField(
+        max_length=20,
+        choices=MOOD_CHOICES,
+        default="trending"
+    )
+
     created_at = models.DateTimeField(auto_now_add=True)
 
     # Like
     likes = models.PositiveIntegerField(default=0)
+
     liked_by = models.ManyToManyField(
         User,
         related_name="liked_reels",
@@ -111,7 +133,7 @@ class Reel(models.Model):
         blank=True
     )
 
-    def _str_(self):
+    def __str__(self):
         return self.user.username + " Reel"
 
 
@@ -121,12 +143,15 @@ class ReelComment(models.Model):
         on_delete=models.CASCADE,
         related_name="reel_comments"
     )
+
     user = models.ForeignKey(
         User,
         on_delete=models.CASCADE
     )
+
     content = models.TextField()
+
     created_at = models.DateTimeField(auto_now_add=True)
 
-    def _str_(self):
+    def __str__(self):
         return self.user.username + " - Reel Comment"

@@ -94,12 +94,29 @@ def home(request):
             "follower_count": reel_profile.followers.count(),
         })
 
+    # Mood-wise Reel Sections
+    mood_sections = []
+
+    for mood_value, mood_label in Reel.MOOD_CHOICES:
+        mood_reels = [
+            item for item in reel_items
+            if item["reel"].mood == mood_value
+        ]
+
+        mood_sections.append({
+            "value": mood_value,
+            "label": mood_label,
+            "reels": mood_reels,
+        })
+
     return render(request, "social/home.html", {
         "posts": posts,
         "profiles": profiles,
         "stories": stories,
         "reels": reels,
         "reel_items": reel_items,
+        "mood_sections": mood_sections,
+        "mood_choices": Reel.MOOD_CHOICES,
     })
 
 
@@ -284,18 +301,28 @@ def add_reel(request):
     if request.method == "POST":
         video = request.FILES.get("video")
         caption = request.POST.get("caption", "").strip()
+        mood = request.POST.get("mood", "trending")
+
+        valid_moods = dict(Reel.MOOD_CHOICES)
+
+        if mood not in valid_moods:
+            messages.error(request, "Invalid Reel Mood.")
+            return redirect("home")
 
         if video:
             Reel.objects.create(
                 user=request.user,
                 video=video,
-                caption=caption
+                caption=caption,
+                mood=mood
             )
+
+            messages.success(request, "Reel uploaded successfully!")
 
     return redirect("home")
 
 
-# 1. Reel Like / Unlike
+# Reel Like / Unlike
 @login_required
 def like_reel(request, reel_id):
     if request.method == "POST":
@@ -315,7 +342,7 @@ def like_reel(request, reel_id):
     return redirect("home")
 
 
-# 2. Reel Comment
+# Reel Comment
 @login_required
 def add_reel_comment(request, reel_id):
     if request.method == "POST":
@@ -332,7 +359,7 @@ def add_reel_comment(request, reel_id):
     return redirect("home")
 
 
-# 3. Reel Share
+# Reel Share
 @login_required
 def share_reel(request, reel_id):
     if request.method == "POST":
@@ -354,7 +381,7 @@ def share_reel(request, reel_id):
     return redirect("home")
 
 
-# 4. Reel Download
+# Reel Download
 @login_required
 def download_reel(request, reel_id):
     reel = get_object_or_404(Reel, id=reel_id)
@@ -373,7 +400,7 @@ def download_reel(request, reel_id):
     )
 
 
-# 5. Reel Save / Unsave
+# Reel Save / Unsave
 @login_required
 def save_reel(request, reel_id):
     if request.method == "POST":

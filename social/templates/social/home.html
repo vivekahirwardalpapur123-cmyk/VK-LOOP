@@ -41,7 +41,7 @@
             cursor: pointer;
         }
 
-        textarea, input {
+        textarea, input, select {
             padding: 10px;
             max-width: 95%;
             margin: 5px;
@@ -84,12 +84,47 @@
             overflow-wrap: anywhere;
         }
 
-        /* REEL DESIGN */
+        .mood-navigation {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 12px;
+            background: white;
+            border-radius: 12px;
+            margin: 12px 0;
+        }
+
+        .mood-navigation a {
+            min-width: 90px;
+            text-align: center;
+            padding: 12px 8px;
+            border-radius: 12px;
+            background: #f0f2f5;
+            color: #222;
+            font-weight: bold;
+        }
+
+        .mood-navigation a:hover {
+            background: #dce8ff;
+        }
+
+        .mood-section {
+            padding-top: 10px;
+            margin-top: 25px;
+            scroll-margin-top: 15px;
+        }
+
+        .mood-heading {
+            background: white;
+            padding: 14px;
+            border-radius: 12px;
+            border-left: 5px solid #1877f2;
+        }
 
         .reel-card {
             background: white;
             max-width: 650px;
-            margin: 20px auto;
+            margin: 15px auto;
             padding: 12px;
             border-radius: 15px;
             border: 1px solid #ddd;
@@ -100,8 +135,6 @@
             align-items: center;
             gap: 12px;
         }
-
-        /* LEFT SIDE BUTTONS */
 
         .reel-actions {
             width: 65px;
@@ -203,6 +236,16 @@
             background: #1877f2;
             color: white;
             border-radius: 8px;
+        }
+
+        .mood-tag {
+            display: inline-block;
+            padding: 6px 10px;
+            margin-top: 5px;
+            background: #e8f0ff;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
         }
 
         @media(max-width: 400px) {
@@ -314,7 +357,7 @@
 
 <hr>
 
-<!-- REELS SECTION -->
+<!-- REELS -->
 
 <h2>🎬 VK LOOP Reels</h2>
 
@@ -343,6 +386,21 @@
 
         <br>
 
+        <label><strong>Choose Reel Mood:</strong></label>
+
+        <br>
+
+        <select name="mood" required>
+            {% for value, label in mood_choices %}
+                <option value="{{ value }}"
+                    {% if value == "trending" %}selected{% endif %}>
+                    {{ label }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <br>
+
         <button type="submit">Upload Reel</button>
 
     </form>
@@ -351,236 +409,251 @@
 
 {% endif %}
 
+<!-- MOOD NAVIGATION -->
 
-<!-- REEL DISPLAY -->
+<h2>🎭 Explore Your Mood</h2>
 
-{% for item in reel_items %}
+<div class="mood-navigation">
 
-<div class="reel-card" id="reel-{{ item.reel.id }}">
+    <a href="#mood-sad">😢 Sad</a>
+    <a href="#mood-attitude">😎 Attitude</a>
+    <a href="#mood-music">🎵 Music</a>
+    <a href="#mood-happy">😊 Happy</a>
+    <a href="#mood-funny">😂 Funny</a>
+    <a href="#mood-love">❤️ Love</a>
+    <a href="#mood-trending">🔥 Trending</a>
+    <a href="#mood-dance">💃 Dance</a>
 
-    <div class="reel-layout">
+</div>
 
-        <!-- LEFT SIDE FIVE FEATURES -->
+<!-- MOOD WISE REELS -->
 
-        <div class="reel-actions">
+{% for section in mood_sections %}
 
-            <!-- LIKE -->
+<section class="mood-section"
+         id="mood-{{ section.value }}">
 
-            {% if user.is_authenticated %}
+    <h2 class="mood-heading">
+        {{ section.label }} Reels
+    </h2>
 
-            <form method="POST"
-                  action="{% url 'like_reel' item.reel.id %}">
-                {% csrf_token %}
+    {% for item in section.reels %}
 
-                <button class="action-button" type="submit">
-                    {% if item.is_liked %}
-                        ❤️
-                    {% else %}
-                        🤍
-                    {% endif %}
-                    <small>{{ item.reel.likes }} Like</small>
-                </button>
-            </form>
+    <div class="reel-card"
+         id="reel-{{ item.reel.id }}">
 
-            {% else %}
+        <div class="reel-layout">
 
-            <a class="action-button"
-               href="{% url 'login' %}">
-                🤍
-                <small>Like</small>
-            </a>
+            <!-- ACTION BUTTONS -->
 
-            {% endif %}
-
-
-            <!-- COMMENT -->
-
-            <button class="action-button"
-                    type="button"
-                    onclick="document.getElementById('comments-{{ item.reel.id }}').scrollIntoView({behavior:'smooth'})">
-                💬
-                <small>Comment</small>
-            </button>
-
-
-            <!-- SHARE -->
-
-            <button class="action-button"
-                    type="button"
-                    onclick="shareReel({{ item.reel.id }})">
-                ↗️
-                <small>Share</small>
-            </button>
-
-
-            <!-- DOWNLOAD -->
-
-            <a class="action-button"
-               href="{% url 'download_reel' item.reel.id %}">
-                ⬇️
-                <small>Download</small>
-            </a>
-
-
-            <!-- SAVE -->
-
-            {% if user.is_authenticated %}
-
-            <form method="POST"
-                  action="{% url 'save_reel' item.reel.id %}">
-                {% csrf_token %}
-
-                <button class="action-button" type="submit">
-                    {% if item.is_saved %}
-                        🔖
-                        <small>Saved</small>
-                    {% else %}
-                        📑
-                        <small>Save</small>
-                    {% endif %}
-                </button>
-
-            </form>
-
-            {% else %}
-
-            <a class="action-button"
-               href="{% url 'login' %}">
-                📑
-                <small>Save</small>
-            </a>
-
-            {% endif %}
-
-        </div>
-
-
-        <!-- VIDEO AND PROFILE -->
-
-        <div class="reel-main">
-
-            <video class="reel-video"
-                   controls
-                   playsinline
-                   preload="metadata">
-
-                <source src="{{ item.reel.video.url }}">
-
-                Your browser does not support video.
-
-            </video>
-
-
-            <!-- REEL OWNER PROFILE -->
-
-            <div class="reel-user">
-
-                {% if item.profile.profile_image %}
-
-                    <img class="photo"
-                         src="{{ item.profile.profile_image.url }}"
-                         alt="Profile">
-
-                {% else %}
-
-                    <div class="photo"
-                         style="display:flex;align-items:center;justify-content:center;color:white;">
-                        VK
-                    </div>
-
-                {% endif %}
-
-
-                <a href="{% url 'user_profile' item.reel.user.id %}">
-                    <strong>@{{ item.reel.user.username }}</strong>
-                </a>
-
-
-                {% if user.is_authenticated and item.reel.user != user %}
-
-                <form method="POST"
-                      action="{% url 'follow_user' item.reel.user.id %}">
-
-                    {% csrf_token %}
-
-                    {% if item.is_following %}
-                        <button class="follow-button" type="submit">
-                            Following
-                        </button>
-                    {% else %}
-                        <button class="follow-button" type="submit">
-                            + Follow
-                        </button>
-                    {% endif %}
-
-                </form>
-
-                {% endif %}
-
-            </div>
-
-
-            <!-- CAPTION -->
-
-            <div class="reel-caption">
-
-                <p>{{ item.reel.caption }}</p>
-
-                <small>
-                    ❤️ {{ item.reel.likes }}
-                    &nbsp; ↗️ {{ item.reel.shares }}
-                </small>
-
-                <br>
-
-                <small>{{ item.reel.created_at }}</small>
-
-            </div>
-
-
-            <!-- COMMENTS -->
-
-            <div class="reel-comments"
-                 id="comments-{{ item.reel.id }}">
-
-                <h4>💬 Comments</h4>
-
-                {% for comment in item.reel.reel_comments.all %}
-
-                    <div class="reel-comment">
-                        <strong>{{ comment.user.username }}</strong>:
-                        {{ comment.content }}
-                    </div>
-
-                {% empty %}
-
-                    <p>No comments yet.</p>
-
-                {% endfor %}
-
+            <div class="reel-actions">
 
                 {% if user.is_authenticated %}
 
-                <form class="comment-form"
-                      method="POST"
-                      action="{% url 'add_reel_comment' item.reel.id %}">
-
+                <form method="POST"
+                      action="{% url 'like_reel' item.reel.id %}">
                     {% csrf_token %}
 
-                    <input type="text"
-                           name="comment"
-                           placeholder="Write a comment..."
-                           required>
-
-                    <button type="submit">Send</button>
-
+                    <button class="action-button" type="submit">
+                        {% if item.is_liked %}
+                            ❤️
+                        {% else %}
+                            🤍
+                        {% endif %}
+                        <small>{{ item.reel.likes }} Like</small>
+                    </button>
                 </form>
 
                 {% else %}
 
-                    <a href="{% url 'login' %}">Login to Comment</a>
+                <a class="action-button" href="{% url 'login' %}">
+                    🤍
+                    <small>Like</small>
+                </a>
 
                 {% endif %}
+
+                <button class="action-button"
+                        type="button"
+                        onclick="document.getElementById('comments-{{ item.reel.id }}').scrollIntoView({behavior:'smooth'})">
+                    💬
+                    <small>Comment</small>
+                </button>
+
+                <button class="action-button"
+        type="button"
+        onclick="alert('Share button clicked'); shareReel({{ item.reel.id }})">
+    ↗️
+    <small>Share</small>
+</button>
+                        
+                        
+                    
+                    
+                
+
+                <a class="action-button"
+                   href="{% url 'download_reel' item.reel.id %}">
+                    ⬇️
+                    <small>Download</small>
+                </a>
+
+                {% if user.is_authenticated %}
+
+                <form method="POST"
+                      action="{% url 'save_reel' item.reel.id %}">
+                    {% csrf_token %}
+
+                    <button class="action-button" type="submit">
+                        {% if item.is_saved %}
+                            🔖
+                            <small>Saved</small>
+                        {% else %}
+                            📑
+                            <small>Save</small>
+                        {% endif %}
+                    </button>
+                </form>
+
+                {% else %}
+
+                <a class="action-button" href="{% url 'login' %}">
+                    📑
+                    <small>Save</small>
+                </a>
+
+                {% endif %}
+
+            </div>
+
+            <!-- VIDEO AND PROFILE -->
+
+            <div class="reel-main">
+
+                <video class="reel-video"
+                       controls
+                       playsinline
+                       preload="metadata">
+
+                    <source src="{{ item.reel.video.url }}">
+
+                    Your browser does not support video.
+
+                </video>
+
+                <div class="reel-user">
+
+                    {% if item.profile.profile_image %}
+
+                        <img class="photo"
+                             src="{{ item.profile.profile_image.url }}"
+                             alt="Profile">
+
+                    {% else %}
+
+                        <div class="photo"
+                             style="display:flex;align-items:center;justify-content:center;color:white;">
+                            VK
+                        </div>
+
+                    {% endif %}
+
+                    <a href="{% url 'user_profile' item.reel.user.id %}">
+                        <strong>@{{ item.reel.user.username }}</strong>
+                    </a>
+
+                    {% if user.is_authenticated and item.reel.user != user %}
+
+                    <form method="POST"
+                          action="{% url 'follow_user' item.reel.user.id %}">
+
+                        {% csrf_token %}
+
+                        {% if item.is_following %}
+                            <button class="follow-button" type="submit">
+                                Following
+                            </button>
+                        {% else %}
+                            <button class="follow-button" type="submit">
+                                + Follow
+                            </button>
+                        {% endif %}
+
+                    </form>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- MOOD TAG -->
+
+                <div>
+                    <span class="mood-tag">
+                        {{ item.reel.get_mood_display }}
+                    </span>
+                </div>
+
+                <!-- CAPTION -->
+
+                <div class="reel-caption">
+
+                    <p>{{ item.reel.caption }}</p>
+
+                    <small>
+                        ❤️ {{ item.reel.likes }}
+                        &nbsp; ↗️ {{ item.reel.shares }}
+                    </small>
+
+                    <br>
+
+                    <small>{{ item.reel.created_at }}</small>
+
+                </div>
+
+                <!-- COMMENTS -->
+
+                <div class="reel-comments"
+                     id="comments-{{ item.reel.id }}">
+
+                    <h4>💬 Comments</h4>
+
+                    {% for comment in item.reel.reel_comments.all %}
+
+                        <div class="reel-comment">
+                            <strong>{{ comment.user.username }}</strong>:
+                            {{ comment.content }}
+                        </div>
+
+                    {% empty %}
+
+                        <p>No comments yet.</p>
+
+                    {% endfor %}
+
+                    {% if user.is_authenticated %}
+
+                    <form class="comment-form"
+                          method="POST"
+                          action="{% url 'add_reel_comment' item.reel.id %}">
+
+                        {% csrf_token %}
+
+                        <input type="text"
+                               name="comment"
+                               placeholder="Write a comment..."
+                               required>
+
+                        <button type="submit">Send</button>
+
+                    </form>
+
+                    {% else %}
+
+                        <a href="{% url 'login' %}">Login to Comment</a>
+
+                    {% endif %}
+
+                </div>
 
             </div>
 
@@ -588,14 +661,17 @@
 
     </div>
 
-</div>
+    {% empty %}
 
-{% empty %}
+        <div class="card">
+            <p>No {{ section.label }} Reels yet.</p>
+        </div>
 
-<p>No Reels yet. Upload your first Reel!</p>
+    {% endfor %}
+
+</section>
 
 {% endfor %}
-
 
 <!-- PEOPLE YOU MAY KNOW -->
 
@@ -657,7 +733,6 @@
 
 {% endif %}
 
-
 <!-- CREATE POST -->
 
 <hr>
@@ -685,7 +760,6 @@
 <p>Login to create a post.</p>
 
 {% endif %}
-
 
 <!-- RECENT POSTS -->
 
@@ -748,7 +822,6 @@
 
     {% endif %}
 
-
     <h4>Comments</h4>
 
     {% for comment in post.comments.all %}
@@ -760,7 +833,6 @@
         <p>No comments yet.</p>
 
     {% endfor %}
-
 
     {% if user.is_authenticated %}
 
@@ -780,7 +852,6 @@
 
     {% endif %}
 
-
     <button type="button"
             onclick="sharePost({{ post.id }})">
         ↗️ Share Post
@@ -794,10 +865,25 @@
 
 {% endfor %}
 
-
 <!-- SHARE JAVASCRIPT -->
 
 <script>
+
+async function copyLink(url, message) {
+
+    try {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(url);
+            alert(message);
+        } else {
+            window.prompt("Copy this link:", url);
+        }
+    } catch (error) {
+        window.prompt("Copy this link:", url);
+    }
+
+}
+
 
 async function sharePost(postId) {
 
@@ -805,30 +891,24 @@ async function sharePost(postId) {
                 window.location.pathname +
                 "#post-" + postId;
 
-    try {
+    if (navigator.share) {
 
-        if (navigator.share) {
-
+        try {
             await navigator.share({
                 title: "VK LOOP",
                 text: "Check out this post on VK LOOP!",
                 url: url
             });
-
-        } else {
-
-            await navigator.clipboard.writeText(url);
-            alert("Post link copied!");
-
-        }
-
-    } catch (error) {
-
-        if (error.name !== "AbortError") {
-            alert("Could not share the post.");
+            return;
+        } catch (error) {
+            if (error.name === "AbortError") {
+                return;
+            }
         }
 
     }
+
+    await copyLink(url, "Post link copied!");
 
 }
 
@@ -839,9 +919,9 @@ async function shareReel(reelId) {
                 window.location.pathname +
                 "#reel-" + reelId;
 
-    try {
+    if (navigator.share) {
 
-        if (navigator.share) {
+        try {
 
             await navigator.share({
                 title: "VK LOOP Reel",
@@ -849,18 +929,34 @@ async function shareReel(reelId) {
                 url: url
             });
 
-        } else {
+            return;
+
+        } catch (error) {
+
+            if (error.name === "AbortError") {
+                return;
+            }
+
+        }
+
+    }
+
+    try {
+
+        if (navigator.clipboard && window.isSecureContext) {
 
             await navigator.clipboard.writeText(url);
             alert("Reel link copied!");
+
+        } else {
+
+            window.prompt("Copy this Reel link:", url);
 
         }
 
     } catch (error) {
 
-        if (error.name !== "AbortError") {
-            alert("Could not share Reel.");
-        }
+        window.prompt("Copy this Reel link:", url);
 
     }
 

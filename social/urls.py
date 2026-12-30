@@ -2,6 +2,8 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
+
+    # Home
     path('', views.home, name='home'),
 
     # Post features
@@ -16,29 +18,26 @@ urlpatterns = [
     # Story features
     path('story/add/', views.add_story, name='add_story'),
 
-    # Reel upload
+    # Reel features
     path('reel/add/', views.add_reel, name='add_reel'),
-
-    # Reel Like
     path('reel/<int:reel_id>/like/', views.like_reel, name='like_reel'),
-
-    # Reel Comment
     path('reel/<int:reel_id>/comment/', views.add_reel_comment, name='add_reel_comment'),
-
-    # Reel Share
     path('reel/<int:reel_id>/share/', views.share_reel, name='share_reel'),
-
-    # Reel Download
     path('reel/<int:reel_id>/download/', views.download_reel, name='download_reel'),
-
-    # Reel Save
     path('reel/<int:reel_id>/save/', views.save_reel, name='save_reel'),
 
-    # Saved Reels Page
+    # Saved Reels
     path('saved-reels/', views.saved_reels, name='saved_reels'),
+
+    # Settings and Privacy
+    path('settings/', views.settings_view, name='settings'),
 
     # Authentication
     path('register/', views.register, name='register'),
     path('login/', views.user_login, name='login'),
     path('logout/', views.user_logout, name='logout'),
+
+    # Professional Features Center
+    path('features/', views.feature_center, name='feature_center'),
+
 ]

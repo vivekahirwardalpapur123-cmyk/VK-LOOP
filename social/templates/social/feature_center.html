@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VK LOOP - Professional Features</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #1877f2;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .feature {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #222;
+            box-shadow: 0 2px 8px #0001;
+            border: 1px solid #ddd;
+        }
+
+        .feature:hover {
+            border-color: #1877f2;
+            transform: translateY(-2px);
+        }
+
+        .feature h3 {
+            color: #1877f2;
+            margin-top: 0;
+        }
+
+        .selected {
+            border: 2px solid #1877f2;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 20px;
+            background: #1877f2;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🚀 VK LOOP Professional Features</h1>
+
+    <p class="subtitle">
+        Explore all 20 professional features
+    </p>
+
+    <div class="features">
+
+        {% for feature in features %}
+
+        <a href="?feature={{ feature.0 }}"
+           class="feature {% if selected_feature == feature.0 %}selected{% endif %}">
+
+            <h3>{{ forloop.counter }}. {{ feature.1 }}</h3>
+
+            <p>{{ feature.2 }}</p>
+
+        </a>
+
+        {% endfor %}
+
+    </div>
+
+    {% if selected_feature %}
+
+    <div class="feature" style="margin-top:25px;">
+        <h2>Selected Feature</h2>
+        <p>{{ selected_feature }}</p>
+    </div>
+
+    {% endif %}
+
+    <a href="/" class="back">← Back to Home</a>
+
+</div>
+
+</body>
+</html>

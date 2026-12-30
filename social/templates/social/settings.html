@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>VK LOOP - Settings</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            margin: 0;
+            padding: 15px;
+            color: #222;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #1877f2;
+        }
+
+        .card {
+            background: white;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 13px;
+            border: 1px solid #ddd;
+        }
+
+        .setting {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .setting:last-child {
+            border-bottom: none;
+        }
+
+        .setting label {
+            flex: 1;
+            font-weight: 500;
+        }
+
+        input[type="checkbox"] {
+            width: 21px;
+            height: 21px;
+            accent-color: #1877f2;
+        }
+
+        select {
+            padding: 9px;
+            border-radius: 7px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #1877f2;
+            color: white;
+            border: none;
+            padding: 13px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .save {
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .back {
+            display: inline-block;
+            padding: 10px;
+            color: #1877f2;
+            text-decoration: none;
+        }
+
+        .success {
+            background: #dff5e5;
+            padding: 12px;
+            border-radius: 8px;
+            color: #146c32;
+        }
+
+        body.dark {
+            background: #181818;
+            color: white;
+        }
+
+        body.dark .card {
+            background: #292929;
+            border-color: #444;
+        }
+
+        @media(max-width: 400px) {
+            body {
+                padding: 8px;
+            }
+
+            .card {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>⚙️ VK LOOP Settings</h1>
+
+    <p>Manage your account and privacy.</p>
+
+    <a class="back" href="{% url 'home' %}">
+        ← Back to Home
+    </a>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="success">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="card">
+            <h2>🔒 Privacy Settings</h2>
+
+            {% for field, label in privacy_fields %}
+            {% endfor %}
+
+            <div class="setting">
+                <label>Private Account</label>
+                <input type="checkbox" name="private_account"
+                {% if settings.private_account %}checked{% endif %}>
+            </div>
+
+            <div class="setting">
+                <label>Show Activity Status</label>
+                <input type="checkbox" name="show_activity_status"
+                {% if settings.show_activity_status %}checked{% endif %}>
+            </div>
+
+            <div class="setting">
+                <label>Allow Messages</label>
+                <input type="checkbox" name="allow_messages"
+                {% if settings.allow_messages %}checked{% endif %}>
+            </div>
+
+            <div class="setting">
+                <label>Allow Comments</label>
+                <input type="checkbox" name="allow_comments"
+                {% if settings.allow_comments %}checked{% endif %}>
+            </div>
+
+            <div class="setting">
+                <label>Allow Tags</label>
+                <input type="checkbox" name="allow_tags"
+                {% if settings.allow_tags %}checked{% endif %}>
+            </div>
+
+            <div class="setting">
+                <label>Allow Mentions</label>
+                <input type="checkbox" name="allow_mentions"
+                {% if settings.allow_mentions %}checked{% endif %}>
+            </div>
+
+            <div class="setting">
+                <label>Show Followers</label>
+                <input type="checkbox" name="show_followers"
+                {% if settings.show_followers %}checked{% endif %}>
+            </div>
+
+            <div class="setting">
+                <label>Show Following</label>
+                <input type="checkbox" name="show_following"
+                {% if settings.show_following %}checked{% endif %}>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🎬 Reel Settings</h2>
+
+            <div class="setting">
+                <label>Allow Reel Downloads</label>
+                <input type="checkbox" name="allow_reel_downloads"
+                {% if settings.allow_reel_downloads %}checked{% endif %}>
+            </div>
+
+            <div class="setting">
+                <label>Allow Sharing</label>
+                <input type="checkbox" name="allow_sharing"
+                {% if settings.allow_sharing %}checked{% endif %}>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🔔 Notifications</h2>
+
+            <div class="setting">
+                <label>Push Notifications</label>
+                <input type="checkbox" name="push_notifications"
+                {% if settings.push_notifications %}checked{% endif %}>
+            </div>
+
+            <div class="setting">
+                <label>Email Notifications</label>
+                <input type="checkbox" name="email_notifications"
+                {% if settings.email_notifications %}checked{% endif %}>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🌐 Language & Display</h2>
+
+            <div class="setting">
+                <label>Discoverable by Phone</label>
+                <input type="checkbox" name="discoverable_by_phone"
+                {% if settings.discoverable_by_phone %}checked{% endif %}>
+            </div>
+
+            <div class="setting">
+                <label>Low Data Mode</label>
+                <input type="checkbox" name="low_data_mode"
+                {% if settings.low_data_mode %}checked{% endif %}>
+            </div>
+
+            <div class="setting">
+                <label>Language</label>
+
+                <select name="language">
+                    <option value="English"
+                    {% if settings.language == "English" %}selected{% endif %}>
+                        English
+                    </option>
+
+                    <option value="Hindi"
+                    {% if settings.language == "Hindi" %}selected{% endif %}>
+                        Hindi
+                    </option>
+                </select>
+            </div>
+
+            <div class="setting">
+                <label>Theme</label>
+
+                <select name="theme">
+                    <option value="light"
+                    {% if settings.theme == "light" %}selected{% endif %}>
+                        Light
+                    </option>
+
+                    <option value="dark"
+                    {% if settings.theme == "dark" %}selected{% endif %}>
+                        Dark
+                    </option>
+
+                    <option value="system"
+                    {% if settings.theme == "system" %}selected{% endif %}>
+                        System
+                    </option>
+                </select>
+            </div>
+        </div>
+
+        <button class="save" type="submit">
+            💾 Save All Settings
+        </button>
+
+    </form>
+
+    <p style="text-align:center;">
+        VK LOOP © 2026
+    </p>
+
+</div>
+
+</body>
+</html>

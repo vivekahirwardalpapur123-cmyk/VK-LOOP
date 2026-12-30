@@ -13,3 +13,11 @@ _pycache_/
 _pycache_/
 
 __pycache__/
+n# VK LOOP Security
+db.sqlite3
+.env
+.env.*
+media/
+venv/.venv/
+_pycache_/
+

@@ -248,6 +248,67 @@
             font-weight: bold;
         }
 
+        /* ==================================
+           VK LOOP PROFESSIONAL FEATURES
+        ================================== */
+
+        .vk-feature-panel {
+            max-width: 650px;
+            margin: 18px auto;
+            padding: 16px;
+            background: white;
+            border-radius: 15px;
+            border: 1px solid #ddd;
+        }
+
+        .vk-feature-panel h2 {
+            color: #1877f2;
+            margin-top: 0;
+        }
+
+        .vk-feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .vk-feature-item {
+            display: block;
+            padding: 15px 7px;
+            text-align: center;
+            background: #f0f2f5;
+            border-radius: 12px;
+            color: #222;
+            text-decoration: none;
+            font-weight: bold;
+            border: 1px solid #e0e0e0;
+        }
+
+        .vk-feature-item:hover {
+            background: #dce8ff;
+        }
+
+        .vk-feature-item span {
+            display: block;
+            font-size: 27px;
+            margin-bottom: 7px;
+        }
+
+        .vk-feature-button {
+            display: inline-block;
+            padding: 12px 18px;
+            background: #1877f2;
+            color: white;
+            border-radius: 9px;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        .vk-feature-button:hover {
+            background: #0d5ec4;
+            color: white;
+        }
+
         @media(max-width: 400px) {
             body { padding: 7px; }
 
@@ -262,6 +323,16 @@
             }
 
             .reel-card { padding: 7px; }
+
+            .vk-feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 7px;
+            }
+
+            .vk-feature-item {
+                padding: 12px 4px;
+                font-size: 12px;
+            }
         }
     </style>
 </head>
@@ -280,7 +351,150 @@
 
     <a href="{% url 'profile' %}">My Profile</a>
     &nbsp; | &nbsp;
+
     <a href="{% url 'saved_reels' %}">🔖 Saved Reels</a>
+    &nbsp; | &nbsp;
+
+    <a href="{% url 'settings' %}">⚙️ Settings</a>
+
+    <!-- PROFESSIONAL FEATURES PANEL -->
+
+    <div class="vk-feature-panel">
+
+        <h2>🚀 VK LOOP Professional Features</h2>
+
+        <p>Explore your 20 new features.</p>
+
+        <div class="vk-feature-grid">
+
+            <a class="vk-feature-item"
+               href="{% url 'feature_center' %}?feature=comment-replies">
+                <span>💬</span>
+                Comment Replies
+            </a>
+
+            <a class="vk-feature-item"
+               href="{% url 'feature_center' %}?feature=chat">
+                <span>✉️</span>
+                Chat & Messages
+            </a>
+
+            <a class="vk-feature-item"
+               href="{% url 'feature_center' %}?feature=notifications">
+                <span>🔔</span>
+                Notifications
+            </a>
+
+            <a class="vk-feature-item"
+               href="{% url 'feature_center' %}?feature=communities">
+                <span>👥</span>
+                Communities
+            </a>
+
+            <a class="vk-feature-item"
+               href="{% url 'feature_center' %}?feature=community-posts">
+                <span>📝</span>
+                Community Posts
+            </a>
+
+            <a class="vk-feature-item"
+               href="{% url 'feature_center' %}?feature=challenges">
+                <span>🏆</span>
+                Daily Challenges
+            </a>
+
+            <a class="vk-feature-item"
+               href="{% url 'feature_center' %}?feature=collaborations">
+                <span>🎬</span>
+                Reel Collaboration
+            </a>
+
+            <a class="vk-feature-item"
+               href="{% url 'feature_center' %}?feature=voice-posts">
+                <span>🎙️</span>
+                Voice Posts
+            </a>
+
+            <a class="vk-feature-item"
+               href="{% url 'feature_center' %}?feature=music">
+                <span>🎵</span>
+                Music Library
+            </a>
+
+            <a class="vk-feature-item"
+               href="{% url 'feature_center' %}?feature=drafts">
+                <span>📁</span>
+                Content Drafts
+            </a>
+
+            <a class="vk-feature-item"
+               href="{% url 'feature_center' %}?feature=creator">
+                <span>🌟</span>
+                Creator Dashboard
+            </a>
+
+            <a class="vk-feature-item"
+               href="{% url 'feature_center' %}?feature=memory">
+                <span>💝</span>
+                Memory Box
+            </a>
+
+            <a class="vk-feature-item"
+               href="{% url 'feature_center' %}?feature=privacy">
+                <span>🔒</span>
+                Privacy Center
+            </a>
+
+            <a class="vk-feature-item"
+               href="{% url 'feature_center' %}?feature=interests">
+                <span>❤️</span>
+                User Interests
+            </a>
+
+            <a class="vk-feature-item"
+               href="{% url 'feature_center' %}?feature=mood">
+                <span>🎭</span>
+                Mood Preferences
+            </a>
+
+            <a class="vk-feature-item"
+               href="{% url 'feature_center' %}?feature=translation">
+                <span>🌐</span>
+                Translation
+            </a>
+
+            <a class="vk-feature-item"
+               href="{% url 'feature_center' %}?feature=otp">
+                <span>📱</span>
+                Mobile Verification
+            </a>
+
+            <a class="vk-feature-item"
+               href="{% url 'feature_center' %}?feature=blocking">
+                <span>🚫</span>
+                Blocked Users
+            </a>
+
+            <a class="vk-feature-item"
+               href="{% url 'feature_center' %}?feature=community-members">
+                <span>🤝</span>
+                Community Membership
+            </a>
+
+            <a class="vk-feature-item"
+               href="{% url 'feature_center' %}?feature=comment-management">
+                <span>🗨️</span>
+                Comment Management
+            </a>
+
+        </div>
+
+        <a class="vk-feature-button"
+           href="{% url 'feature_center' %}">
+            ✨ Open All Features
+        </a>
+
+    </div>
 
     <form method="POST" action="{% url 'logout' %}">
         {% csrf_token %}
@@ -481,16 +695,11 @@
                 </button>
 
                 <button class="action-button"
-        type="button"
-        onclick="alert('Share button clicked'); shareReel({{ item.reel.id }})">
-    ↗️
-    <small>Share</small>
-</button>
-                        
-                        
-                    
-                    
-                
+                        type="button"
+                        onclick="shareReel({{ item.reel.id }})">
+                    ↗️
+                    <small>Share</small>
+                </button>
 
                 <a class="action-button"
                    href="{% url 'download_reel' item.reel.id %}">
@@ -585,15 +794,11 @@
 
                 </div>
 
-                <!-- MOOD TAG -->
-
                 <div>
                     <span class="mood-tag">
                         {{ item.reel.get_mood_display }}
                     </span>
                 </div>
-
-                <!-- CAPTION -->
 
                 <div class="reel-caption">
 
@@ -673,296 +878,22 @@
 
 {% endfor %}
 
-<!-- PEOPLE YOU MAY KNOW -->
-
-<hr>
+<!-- बाकी Home Page Sections -->
+<!-- VK LOOP PROFESSIONAL FEATURES -->
 
 {% if user.is_authenticated %}
-
-<h2>People You May Know</h2>
-
-{% for item in profiles %}
 
 <div class="card">
+    <h2>🚀 VK LOOP Professional Features</h2>
 
-    {% if item.profile.profile_image %}
+    <p>Explore all 20 new professional features.</p>
 
-        <img class="photo"
-             src="{{ item.profile.profile_image.url }}"
-             alt="Profile">
-
-    {% else %}
-
-        <div class="photo">VK</div>
-
-    {% endif %}
-
-    <h3>
-        <a href="{% url 'user_profile' item.user.id %}">
-            {{ item.user.username }}
-        </a>
-    </h3>
-
-    <p>{{ item.profile.bio }}</p>
-
-    <p>
-        Followers: {{ item.follower_count }}
-        | Following: {{ item.following_count }}
-    </p>
-
-    <form method="POST"
-          action="{% url 'follow_user' item.user.id %}">
-
-        {% csrf_token %}
-
-        {% if item.is_following %}
-            <button type="submit">Following</button>
-        {% else %}
-            <button type="submit">+ Follow</button>
-        {% endif %}
-
-    </form>
-
+    <a href="{% url 'feature_center' %}"
+       class="saved-link">
+        ✨ Explore 20 Features
+    </a>
 </div>
 
-{% empty %}
-
-<p>No other users yet.</p>
-
-{% endfor %}
-
 {% endif %}
-
-<!-- CREATE POST -->
-
-<hr>
-
-<h2>Create a Post</h2>
-
-{% if user.is_authenticated %}
-
-<form method="POST">
-    {% csrf_token %}
-
-    <textarea name="content"
-              placeholder="What's on your mind?"
-              rows="3"
-              required></textarea>
-
-    <br>
-
-    <button type="submit">Share Post</button>
-
-</form>
-
-{% else %}
-
-<p>Login to create a post.</p>
-
-{% endif %}
-
-<!-- RECENT POSTS -->
-
-<hr>
-
-<h2>Recent Posts</h2>
-
-{% for post in posts %}
-
-<div class="card" id="post-{{ post.id }}">
-
-    <h3>
-
-        {% if post.user %}
-
-            <a href="{% if post.user == user %}{% url 'profile' %}{% else %}{% url 'user_profile' post.user.id %}{% endif %}">
-                {{ post.user.username }}
-            </a>
-
-        {% else %}
-
-            VK LOOP Member
-
-        {% endif %}
-
-    </h3>
-
-    <p>{{ post.content }}</p>
-
-    <small>{{ post.created_at }}</small>
-
-    <br><br>
-
-    {% if user.is_authenticated %}
-
-    <form method="POST"
-          action="{% url 'like_post' post.id %}">
-
-        {% csrf_token %}
-
-        {% if user in post.liked_by.all %}
-
-            <button type="submit">
-                ❤️ Unlike ({{ post.likes }})
-            </button>
-
-        {% else %}
-
-            <button type="submit">
-                🤍 Like ({{ post.likes }})
-            </button>
-
-        {% endif %}
-
-    </form>
-
-    {% else %}
-
-        <p>Login to Like this post.</p>
-
-    {% endif %}
-
-    <h4>Comments</h4>
-
-    {% for comment in post.comments.all %}
-
-        <p>💬 {{ comment.content }}</p>
-
-    {% empty %}
-
-        <p>No comments yet.</p>
-
-    {% endfor %}
-
-    {% if user.is_authenticated %}
-
-    <form method="POST"
-          action="{% url 'add_comment' post.id %}">
-
-        {% csrf_token %}
-
-        <input type="text"
-               name="comment"
-               placeholder="Write a comment..."
-               required>
-
-        <button type="submit">Send Comment</button>
-
-    </form>
-
-    {% endif %}
-
-    <button type="button"
-            onclick="sharePost({{ post.id }})">
-        ↗️ Share Post
-    </button>
-
-</div>
-
-{% empty %}
-
-<p>No posts yet. Be the first to share!</p>
-
-{% endfor %}
-
-<!-- SHARE JAVASCRIPT -->
-
-<script>
-
-async function copyLink(url, message) {
-
-    try {
-        if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(url);
-            alert(message);
-        } else {
-            window.prompt("Copy this link:", url);
-        }
-    } catch (error) {
-        window.prompt("Copy this link:", url);
-    }
-
-}
-
-
-async function sharePost(postId) {
-
-    const url = window.location.origin +
-                window.location.pathname +
-                "#post-" + postId;
-
-    if (navigator.share) {
-
-        try {
-            await navigator.share({
-                title: "VK LOOP",
-                text: "Check out this post on VK LOOP!",
-                url: url
-            });
-            return;
-        } catch (error) {
-            if (error.name === "AbortError") {
-                return;
-            }
-        }
-
-    }
-
-    await copyLink(url, "Post link copied!");
-
-}
-
-
-async function shareReel(reelId) {
-
-    const url = window.location.origin +
-                window.location.pathname +
-                "#reel-" + reelId;
-
-    if (navigator.share) {
-
-        try {
-
-            await navigator.share({
-                title: "VK LOOP Reel",
-                text: "Check out this Reel on VK LOOP!",
-                url: url
-            });
-
-            return;
-
-        } catch (error) {
-
-            if (error.name === "AbortError") {
-                return;
-            }
-
-        }
-
-    }
-
-    try {
-
-        if (navigator.clipboard && window.isSecureContext) {
-
-            await navigator.clipboard.writeText(url);
-            alert("Reel link copied!");
-
-        } else {
-
-            window.prompt("Copy this Reel link:", url);
-
-        }
-
-    } catch (error) {
-
-        window.prompt("Copy this Reel link:", url);
-
-    }
-
-}
-
-</script>
-
 </body>
 </html>
